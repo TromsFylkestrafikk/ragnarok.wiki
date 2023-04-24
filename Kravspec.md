@@ -1,6 +1,6 @@
-# Kravspec til verktøy for lagring av statistisk rådata for kollektivtrafikk
-## Krav brukergrensesnitt / front-end
-### Oversikt over alle kildene
+Kravspec til verktøy for lagring av statistisk rådata for kollektivtrafikk
+# Krav brukergrensesnitt / front-end
+## Oversikt over alle kildene
 Dette skal være en oversikt I tabellform med liste over alle tilgjengelige kilder. Hver kilde skal vise:
 - Navn på kilde
 - Status på sist importerte jobb
@@ -17,7 +17,7 @@ Videre skal det være tilgjengelig direkte eller via en underside for hver kilde
 - Det bør være mulig å få vist skjema til kildens endelige destinasjon. Dette inkluderer liste over tabeller, og liste over kolonnene under hver tabell. Der det er nødvendig skal kolonnene dokumenteres med hva slags data som ligger der, og hvilken relasjon de eventuelt har til øvrige tabeller.
 - Det bør være mulig å få automatisk uttrekk av alle tilgjengelige element fra rådata (skjema). Siden hver kilde kommer i ulik form bør dette abstraheres i to nivå: Kanal (tilsvarer tabell i database) og attributt (tilsvarer kolonne i database).
 
-### Brukerhåndtering
+## Brukerhåndtering
 Dette skal være en beskyttet tjeneste som krever innlogging. Det skal være mulig å ha ulike nivå/roller på brukerne med ulike rettigheter. En superbruker skal være i stand til å opprette flere brukere og knytte roller til disse. Det skal være roller for:
 
 - Superbrukere. Disse skal kunne lage nye brukere og tilknytte roller til brukere.
@@ -27,7 +27,7 @@ Dette skal være en beskyttet tjeneste som krever innlogging. Det skal være mul
 Videre skal brukeren selv kunne:
 - Angi å få varsling ved feil, og på hvilken måte (epost, sms)
 
-## Krav til rammeverket / back-end
+# Krav til rammeverket / back-end
 Systemet skal ta seg av lagring av statistisk råmateriale fra ulike kilder. Hver kilde implementeres hver for seg som en plugin eller pakke som kan legges til og fjernes fra systemet etter behov. Systemet skal ha et overordnet API både for import og lagring, samt rapportering og varsling når det oppstår feil i import fra kildene.
 
 Følgende punkt må på plass:
@@ -41,7 +41,7 @@ Følgende punkt må på plass:
   - Status import (ok, advarsel, feil, …)
   - Logg for hva som evt gikk galt
 
-### Krav til datahåndtering per kilde
+## Krav til datahåndtering per kilde
 Hver kilde skal implementeres som en plugin/pakke i systemet og skal følge det overordnede API-et knyttet til kildehåndtering. Vi skal ha en forenklet to-nivå håndtering av data, der første trinn kun går ut på å laste ned og lagre rådata fra kilden til vår disk, mens andre trinn går ut på å håndplukke, rengjøre, prosessere og gi fornuftige navn på elementene til endelig lagring.
 
 Mer detaljert blir det altså:
